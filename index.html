@@ -1,144 +1,272 @@
-﻿<style>
-.publications {
-  margin-bottom: 1em;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luyao Ren | 任路遥</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf9f6;
+      --ink: #243630;
+      --text: #43504a;
+      --muted: #626e66;
+      --accent: #28634f;
+      --line: #dddeda;
+      --wash: #eef2ed;
+    }
 
-.publications > summary {
-  cursor: pointer;
-}
-</style>
-
-<img src="rly.jpeg" height="100px">
-
-Hello, I'm Luyao Ren | 任路遥 . 
-
-<br><br>
-I'm based in Beijing. I'm currently building infrastructure for world models. <a href="https://physis-ai.com"> Join us! </a>
-
-<br><br>
-Previously, I was at ByteDance, working within the Seed Infrastructure team (topseed talent program).
-
-<br><br>
-
-- Education: Ph.D. and B.S. in Computer Science at Peking University, advised by <a href="https://taoxiease.github.io/">Tao Xie 谢涛</a>, <a href="https://xiongyingfei.github.io/">Yingfei Xiong 熊英飞</a>;
-<br>
-My research focuses on designing principles and building infrastructures for quality assurance of AI-oriented software systems such as AI compilers.
-<br><br>
-
-- Other Experience: visiting scholar at CMU (advised by <a href="https://www.eecg.utoronto.ca/~shuruiz/">Shurui Zhou 周抒睿</a>, <a href="https://www.cs.cmu.edu/~ckaestne/">Christian Kästner</a>), HKUST (advised by <a href="https://www.cse.ust.hk/~scc/">Shing-Chi Cheung 張成志</a>);
-<br>
-Intern at Pika (GenAI startup, worked with <a href="https://cs.stanford.edu/~chenlin/">Chenlin Meng</a>), Google (AdMob Team, advised by <a href="https://www.linkedin.com/in/katrina-xu-6a724136">Katrina Xu</a>), Microsoft (Xiaoice Team), Megvii/Face++ (4D Team, advised by <a href="http://www.skicyyu.org/">Gang Yu 俞刚</a>), ByteDance (AI Lab, advised by <a href="https://lileicc.github.io/">Lei Li 李磊</a>).
-<br><br>
-
-- Misc: ACM-ICPC Competition (CHINA-Final 2016, Asia Regional 2015 - 2017), Gold Medal; NOI 2014, Silver Medal; APIO 2014, Gold Medal.
-<br>
-I have co-founded a gen AI startup focused on architectural design during Sep 2023 - Dec 2024. I have also co-founded an education institution for the Olympiad in Informatics.
-<br>
-I was one of the very few contestants in history to be selected for the Zhejiang Provincial Informatics Team while still in middle school.
-<br><br>
-
-Email: renluyao@physis-ai.com
-
-<br><br>
-
-<hr>
-
-My research work during Ph.D. targets enhancing the testing and debugging of AI models and AI systems, through techniques such as program analysis, constraint solving, and domain-specific languages.
-In addition to academic contributions, my work has successfully detected 50+ bugs in AI compilers (e.g., TVM, Glow) and graph databases, and has been deployed in top-tier industrial companies.
-
-<br><br>
-
-PhD Thesis: Specification-Guided Test Input Generation and Reduction.
-
-<br><br>
-
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      border-top: 4px solid var(--accent);
+      background: var(--paper);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #d8e6da; color: var(--ink); }
+    .page { max-width: 960px; margin: 0 auto; padding: 80px 40px 96px; }
+    p { margin: 0; }
+    p + p { margin-top: 14px; }
+    a {
+      color: var(--accent);
+      text-decoration-color: #9bb7a6;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { color: var(--ink); text-decoration-color: currentColor; }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 3px;
+    }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 138px; gap: 44px; align-items: start; }
+    .portrait {
+      grid-column: 2; grid-row: 1;
+      width: 138px; height: 138px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 0 0 1px var(--line), 0 10px 24px #2436300a;
+    }
+    .hero-copy { grid-column: 1; grid-row: 1; min-width: 0; }
+    h1 {
+      margin: 0 0 24px;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 4.3vw, 46px);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -1.4px;
+    }
+    .greeting {
+      display: block; margin-bottom: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px; letter-spacing: 0.04em; color: var(--muted);
+    }
+    .chinese-name { font-size: 0.55em; letter-spacing: 0; white-space: nowrap; }
+    .current { font-size: 18px; color: var(--ink); line-height: 1.7; }
+    .current a { white-space: nowrap; font-weight: 600; }
+    .previous { font-size: 14px; color: var(--muted); }
+    .biography { margin-top: 44px; border-top: 1px solid var(--line); }
+    .bio-row {
+      display: grid; grid-template-columns: 150px minmax(0, 1fr);
+      gap: 24px; padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .bio-row h2 { margin: 1px 0 0; color: var(--ink); font-size: 14px; font-weight: 600; }
+    .contact { margin-top: 22px; color: var(--accent); font-size: 14px; overflow-wrap: anywhere; }
+    .research { margin-top: 58px; padding-top: 38px; border-top: 1px solid var(--line); }
+    .research-intro { max-width: 78ch; }
+    .thesis {
+      margin: 24px 0 26px; padding: 14px 18px;
+      border-left: 3px solid #94b19b; border-radius: 0 5px 5px 0;
+      background: var(--wash); color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px; line-height: 1.6;
+    }
+    .publication-groups { border-top: 1px solid var(--line); }
+    .publications { border-bottom: 1px solid var(--line); }
+    .publications > summary {
+      display: flex; align-items: center; gap: 18px;
+      padding: 19px 12px; cursor: pointer; list-style: none;
+      color: var(--ink);
+    }
+    .publications > summary::-webkit-details-marker { display: none; }
+    .publications > summary::after {
+      content: ""; width: 8px; height: 8px; flex-shrink: 0;
+      margin-left: auto; margin-right: 4px;
+      border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent);
+      transform: rotate(-45deg);
+    }
+    .publications[open] > summary::after { transform: rotate(45deg); }
+    .publications > summary:hover, .publications[open] > summary { background: var(--wash); }
+    .publications h3 { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600; }
+    .papers { margin: 0; padding: 0 20px; list-style: none; }
+    .paper { padding: 22px 0; }
+    .paper + .paper { border-top: 1px solid var(--line); }
+    .paper-title { color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1.7; }
+    .paper-title b { color: var(--accent); font-weight: 600; }
+    .authors { margin-top: 7px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+    .authors u { color: var(--ink); text-decoration-color: #aabbb0; text-underline-offset: 3px; }
+    .pdf-link {
+      display: inline-block; padding: 0 8px; margin-left: 4px;
+      border: 1px solid #c6d5c9; border-radius: 4px;
+      font-size: 12px; line-height: 1.8; font-weight: 600;
+      text-decoration: none; vertical-align: 1px;
+    }
+    .pdf-link:hover { background: var(--wash); }
+    @media (max-width: 640px) {
+      .page { padding: 38px 22px 56px; }
+      .hero { grid-template-columns: minmax(0, 1fr) 80px; gap: 18px; }
+      .portrait { width: 80px; height: 80px; border-width: 4px; }
+      h1 { font-size: 32px; letter-spacing: -0.8px; }
+      .chinese-name { display: block; margin-top: 8px; font-size: 20px; }
+      .current { font-size: 16px; }
+      .biography { margin-top: 30px; }
+      .bio-row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
+      .research { margin-top: 38px; padding-top: 28px; }
+      .publications > summary { padding: 18px 8px; }
+      .publications h3 { font-size: 15px; }
+      .papers { padding: 0 8px; }
+    }
+    @media (max-width: 380px) {
+      .hero { grid-template-columns: 1fr; }
+      .portrait { grid-column: 1; grid-row: 1; }
+      .hero-copy { grid-column: 1; grid-row: 2; }
+    }
+    @media print {
+      body { background: #fff; border: 0; color: #000; }
+      .page { max-width: none; padding: 0; }
+      .hero { gap: 24px; }
+      .research { margin-top: 24px; padding-top: 20px; }
+      .publications > .papers { display: block; }
+      .publications::details-content { content-visibility: visible; }
+      .paper { break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+<img class="portrait" src="rly.jpeg" width="307" height="307" alt="Luyao Ren">
+<div class="hero-copy">
+<h1><span class="greeting">Hello, I'm</span> Luyao Ren <span class="chinese-name" lang="zh">| 任路遥 .</span></h1>
+<p class="current">I'm based in Beijing. I'm currently building infrastructure for world models. <a href="https://physis-ai.com"> Join us! </a></p>
+<p class="previous">Previously, I was at ByteDance, working within the Seed Infrastructure team (topseed talent program).</p>
+</div>
+</header>
+<div class="biography">
+<section class="bio-row">
+<h2>- Education:</h2>
+<div>
+<p>Ph.D. and B.S. in Computer Science at Peking University, advised by <a href="https://taoxiease.github.io/">Tao Xie 谢涛</a>, <a href="https://xiongyingfei.github.io/">Yingfei Xiong 熊英飞</a>;</p>
+<p>My research focuses on designing principles and building infrastructures for quality assurance of AI-oriented software systems such as AI compilers.</p>
+</div>
+</section>
+<section class="bio-row">
+<h2>- Other Experience:</h2>
+<div>
+<p>visiting scholar at CMU (advised by <a href="https://www.eecg.utoronto.ca/~shuruiz/">Shurui Zhou 周抒睿</a>, <a href="https://www.cs.cmu.edu/~ckaestne/">Christian Kästner</a>), HKUST (advised by <a href="https://www.cse.ust.hk/~scc/">Shing-Chi Cheung 張成志</a>);</p>
+<p>Intern at Pika (GenAI startup, worked with <a href="https://cs.stanford.edu/~chenlin/">Chenlin Meng</a>), Google (AdMob Team, advised by <a href="https://www.linkedin.com/in/katrina-xu-6a724136">Katrina Xu</a>), Microsoft (Xiaoice Team), Megvii/Face++ (4D Team, advised by <a href="http://www.skicyyu.org/">Gang Yu 俞刚</a>), ByteDance (AI Lab, advised by <a href="https://lileicc.github.io/">Lei Li 李磊</a>).</p>
+</div>
+</section>
+<section class="bio-row">
+<h2>- Misc:</h2>
+<div>
+<p>ACM-ICPC Competition (CHINA-Final 2016, Asia Regional 2015 - 2017), Gold Medal; NOI 2014, Silver Medal; APIO 2014, Gold Medal.</p>
+<p>I have co-founded a gen AI startup focused on architectural design during Sep 2023 - Dec 2024. I have also co-founded an education institution for the Olympiad in Informatics.</p>
+<p>I was one of the very few contestants in history to be selected for the Zhejiang Provincial Informatics Team while still in middle school.</p>
+</div>
+</section>
+</div>
+<p class="contact">Email: renluyao@physis-ai.com</p>
+<section class="research">
+<div class="research-intro">
+<p>My research work during Ph.D. targets enhancing the testing and debugging of AI models and AI systems, through techniques such as program analysis, constraint solving, and domain-specific languages.
+In addition to academic contributions, my work has successfully detected 50+ bugs in AI compilers (e.g., TVM, Glow) and graph databases, and has been deployed in top-tier industrial companies.</p>
+</div>
+<p class="thesis">PhD Thesis: Specification-Guided Test Input Generation and Reduction.</p>
+<div class="publication-groups">
 <details class="publications">
-<summary><b>LLM-Guided Program Repair</b></summary>
-<br>
-
-- A Single Patch Is Not Enough: Deterministic Fusion of Repair Candidates.  <a href="https://arxiv.org/pdf/2607.01597">pdf</a> 
-<br>
-Boyang Yang, Xiangliang Hu, <u>Luyao Ren</u>, Yanjun Chen, Bach Le, Tegawendé F. Bissyandé, Haoye Tian.
-<br><br>
-
-- Input Reduction Enhanced LLM-based Program Repair. ICSE 2026. <a href="https://arxiv.org/pdf/2507.15251">pdf</a>
-<br>
-Boyang Yang*, <u>Luyao Ren</u>*, Xin Yin, Jiadong Ren, Haoye Tian, Shunfu Jin.
-<br><br>
-
-
+<summary><h3>LLM-Guided Program Repair</h3></summary>
+<ul class="papers">
+<li class="paper">
+<p class="paper-title">- A Single Patch Is Not Enough: Deterministic Fusion of Repair Candidates.  <a class="pdf-link" href="https://arxiv.org/pdf/2607.01597">pdf</a></p>
+<p class="authors">Boyang Yang, Xiangliang Hu, <u>Luyao Ren</u>, Yanjun Chen, Bach Le, Tegawendé F. Bissyandé, Haoye Tian.</p>
+</li>
+<li class="paper">
+<p class="paper-title">- Input Reduction Enhanced LLM-based Program Repair. ICSE 2026. <a class="pdf-link" href="https://arxiv.org/pdf/2507.15251">pdf</a></p>
+<p class="authors">Boyang Yang*, <u>Luyao Ren</u>*, Xin Yin, Jiadong Ren, Haoye Tian, Shunfu Jin.</p>
+</li>
+</ul>
 </details>
-
 <details class="publications">
-<summary><b>Specification-Guided Testing and Debugging</b></summary>
-<br>
-
-- Validity-Preserving Delta Debugging via Generator Trace Reduction. TOSEM 2025. <a href="https://arxiv.org/pdf/2402.04623">pdf</a>
-<br>
-<u>Luyao Ren</u>, Xing Zhang, Ziyue Hua, Yanyan Jiang, Xiao He, Yingfei Xiong, Tao Xie.
-<br><br>
-
-- Effective Random Test Generation for Deep Learning Compilers. SCIS 2024. <a href="https://arxiv.org/pdf/2302.00842">pdf</a>
-<br>
-<u>Luyao Ren</u>, Ziheng Wang, Yingfei Xiong, Li Zhang, Guoyue Jiang, Tao Xie. 
-<br><br>
-
-- GDsmith: Detecting Bugs in Cypher Graph Database Engines. ISSTA 2023. <a href="https://arxiv.org/pdf/2206.08530">pdf</a>
-<br>
-Ziyue Hua, Wei Lin, <u>Luyao Ren</u>, Zongyang Li, Lu Zhang, Wenpin Jiao, Tao Xie. 
-<br><br>
-
-
+<summary><h3>Specification-Guided Testing and Debugging</h3></summary>
+<ul class="papers">
+<li class="paper">
+<p class="paper-title">- Validity-Preserving Delta Debugging via Generator Trace Reduction. TOSEM 2025. <a class="pdf-link" href="https://arxiv.org/pdf/2402.04623">pdf</a></p>
+<p class="authors"><u>Luyao Ren</u>, Xing Zhang, Ziyue Hua, Yanyan Jiang, Xiao He, Yingfei Xiong, Tao Xie.</p>
+</li>
+<li class="paper">
+<p class="paper-title">- Effective Random Test Generation for Deep Learning Compilers. SCIS 2024. <a class="pdf-link" href="https://arxiv.org/pdf/2302.00842">pdf</a></p>
+<p class="authors"><u>Luyao Ren</u>, Ziheng Wang, Yingfei Xiong, Li Zhang, Guoyue Jiang, Tao Xie.</p>
+</li>
+<li class="paper">
+<p class="paper-title">- GDsmith: Detecting Bugs in Cypher Graph Database Engines. ISSTA 2023. <a class="pdf-link" href="https://arxiv.org/pdf/2206.08530">pdf</a></p>
+<p class="authors">Ziyue Hua, Wei Lin, <u>Luyao Ren</u>, Zongyang Li, Lu Zhang, Wenpin Jiao, Tao Xie.</p>
+</li>
+</ul>
 </details>
-
 <details class="publications">
-<summary><b>Program Analysis on Neural Networks</b></summary>
-<br>
-
-- Detecting Numerical Bugs in Neural Network Architectures. ESEC/FSE 2020. <b>Distinguished Paper Award.</b> <a href="https://foreverzyh.github.io/uploads/Detecting%20Numerical%20Bugs%20in%20Neural%20Network%20Architectures-esec-fse20.pdf">pdf</a>
-<br>
-Yuhao Zhang, <u>Luyao Ren</u>, Liqian Chen, Yingfei Xiong, Shing-Chi Cheung, Tao Xie. 
-<br><br>
-
-- Reliability Assurance for Deep Neural Network Architectures Against Numerical Defects. ICSE 2023. <a href="https://arxiv.org/pdf/2302.06086">pdf</a>
-<br>
-Linyi Li, Yuhao Zhang, <u>Luyao Ren</u>, Yingfei Xiong, Tao Xie.
-<br><br>
-
+<summary><h3>Program Analysis on Neural Networks</h3></summary>
+<ul class="papers">
+<li class="paper">
+<p class="paper-title">- Detecting Numerical Bugs in Neural Network Architectures. ESEC/FSE 2020. <b>Distinguished Paper Award.</b> <a class="pdf-link" href="https://foreverzyh.github.io/uploads/Detecting%20Numerical%20Bugs%20in%20Neural%20Network%20Architectures-esec-fse20.pdf">pdf</a></p>
+<p class="authors">Yuhao Zhang, <u>Luyao Ren</u>, Liqian Chen, Yingfei Xiong, Shing-Chi Cheung, Tao Xie.</p>
+</li>
+<li class="paper">
+<p class="paper-title">- Reliability Assurance for Deep Neural Network Architectures Against Numerical Defects. ICSE 2023. <a class="pdf-link" href="https://arxiv.org/pdf/2302.06086">pdf</a></p>
+<p class="authors">Linyi Li, Yuhao Zhang, <u>Luyao Ren</u>, Yingfei Xiong, Tao Xie.</p>
+</li>
+</ul>
 </details>
-
-<hr>
-
-During my undergraduate, I research on fork-based development in open source software community, improving collaboration and identifying redundancies by machine learning techniques. In addition to academic contributions, I have built a prototype of our research work for detecting duplicate issues on GitHub before GitHub officially launching this feature. My experience has received a “like” from GitHub CEO on Twitter.
-Additionally, I have worked on program transformations and automated program repair, and developed an IntelliJ IDEA plugin named <a href="https://zhuanlan.zhihu.com/p/347482364">GenPater</a>, which has been published on the JetBrains Marketplace.
-
-<br><br>
-
-Undergraduate Thesis: Systematic Editing via Learning from Singular Examples: Approach and Tool Implementation.
-
-<br><br>
-
+</div>
+</section>
+<section class="research">
+<div class="research-intro">
+<p>During my undergraduate, I research on fork-based development in open source software community, improving collaboration and identifying redundancies by machine learning techniques. In addition to academic contributions, I have built a prototype of our research work for detecting duplicate issues on GitHub before GitHub officially launching this feature. My experience has received a “like” from GitHub CEO on Twitter.
+Additionally, I have worked on program transformations and automated program repair, and developed an IntelliJ IDEA plugin named <a href="https://zhuanlan.zhihu.com/p/347482364">GenPater</a>, which has been published on the JetBrains Marketplace.</p>
+</div>
+<p class="thesis">Undergraduate Thesis: Systematic Editing via Learning from Singular Examples: Approach and Tool Implementation.</p>
+<div class="publication-groups">
 <details class="publications">
-<summary><b>Fork-based Development</b></summary>
-<br>
-
-- Identifying Redundancies in Fork-based Development. SANER 2019.  <a href="https://www.cs.cmu.edu/~ckaestne/pdf/saner19.pdf">pdf</a> 
-<br>
-<u>Luyao Ren</u>, Shurui Zhou, Christian Kästner, Andrzej Wąsowski. 
-<br><br>
-
-- Automated Patch Porting across Forked Projects. ESEC/FSE 2019 (SRC). <a href="https://dl.acm.org/doi/10.1145/3338906.3342488">pdf</a> 
-<br>
-<u>Luyao Ren</u>. 
-<br><br>
-
-- Forks Insight: Providing an Overview of GitHub Forks. ICSE 2018 (Poster). <a href="https://www.eecg.toronto.edu/~shuruiz/paper/icse18poster.pdf">pdf</a> 
-<br>
-<u>Luyao Ren</u>, Shurui Zhou, Christian Kästner. 
-<br><br>
-
-- Inferring Program Transformations From Singular Examples via Big Code. ASE 2019. <a href="https://xiongyingfei.github.io/papers/ASE19a.pdf">pdf</a> 
-<br>
-Jiajun Jiang, <u>Luyao Ren</u>, Yingfei Xiong, Lingming Zhang. 
-<br><br>
+<summary><h3>Fork-based Development</h3></summary>
+<ul class="papers">
+<li class="paper">
+<p class="paper-title">- Identifying Redundancies in Fork-based Development. SANER 2019.  <a class="pdf-link" href="https://www.cs.cmu.edu/~ckaestne/pdf/saner19.pdf">pdf</a></p>
+<p class="authors"><u>Luyao Ren</u>, Shurui Zhou, Christian Kästner, Andrzej Wąsowski.</p>
+</li>
+<li class="paper">
+<p class="paper-title">- Automated Patch Porting across Forked Projects. ESEC/FSE 2019 (SRC). <a class="pdf-link" href="https://dl.acm.org/doi/10.1145/3338906.3342488">pdf</a></p>
+<p class="authors"><u>Luyao Ren</u>.</p>
+</li>
+<li class="paper">
+<p class="paper-title">- Forks Insight: Providing an Overview of GitHub Forks. ICSE 2018 (Poster). <a class="pdf-link" href="https://www.eecg.toronto.edu/~shuruiz/paper/icse18poster.pdf">pdf</a></p>
+<p class="authors"><u>Luyao Ren</u>, Shurui Zhou, Christian Kästner.</p>
+</li>
+<li class="paper">
+<p class="paper-title">- Inferring Program Transformations From Singular Examples via Big Code. ASE 2019. <a class="pdf-link" href="https://xiongyingfei.github.io/papers/ASE19a.pdf">pdf</a></p>
+<p class="authors">Jiajun Jiang, <u>Luyao Ren</u>, Yingfei Xiong, Lingming Zhang.</p>
+</li>
+</ul>
 </details>
+</div>
+</section>
+</main>
+</body>
+</html>
